@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavyaa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#300000 0%,black 60%);
+z-index:-3;
+}
+
+/* STARS */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-2;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.2;}
+50%{opacity:1;}
+100%{opacity:0.2;}
+}
+
+/* HEARTS */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:floatHeart linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatHeart{
+0%{
+transform:translateY(110vh) scale(0.5);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1.2);
+opacity:0;
+}
+}
+
+/* NETFLIX INTRO */
+
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+overflow:hidden;
+}
+
+.netflix-bg{
+position:absolute;
+width:100%;
+height:100%;
+background:radial-gradient(circle,#450000 0%,black 70%);
+}
+
+.netflix-logo{
+font-size:18rem;
+font-weight:800;
+color:#E50914;
+text-shadow:
+0 0 20px red,
+0 0 40px red,
+0 0 80px red;
+animation:zoomNetflix 3.5s forwards;
+}
+
+@keyframes zoomNetflix{
+
+0%{
+transform:scale(0);
+opacity:0;
+filter:blur(20px);
+}
+
+30%{
+transform:scale(1);
+opacity:1;
+filter:blur(0px);
+}
+
+70%{
+transform:scale(1);
+opacity:1;
+}
+
+100%{
+transform:scale(30);
+opacity:0;
+}
+
+}
+
+/* MAIN */
+
+#main{
+display:none;
+animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:6rem;
+color:#E50914;
+text-shadow:
+0 0 20px red,
+0 0 40px red;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.5rem;
+opacity:0.9;
+margin-bottom:50px;
+}
+
+.buttons{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.btn{
+padding:18px 35px;
+background:#E50914;
+border:none;
+border-radius:40px;
+font-size:1rem;
+color:white;
+cursor:pointer;
+transition:0.4s;
+font-weight:600;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px red;
+}
+
+/* SECTION */
+
+.section{
+padding:100px 8%;
+display:none;
+animation:sectionFade 1s ease;
+}
+
+@keyframes sectionFade{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0px);
+}
+}
+
+.section-title{
+font-size:4rem;
+margin-bottom:50px;
+color:#E50914;
+text-shadow:0 0 20px red;
+text-align:center;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:35px;
+}
+
+.photo{
+background:#111;
+border-radius:25px;
+overflow:hidden;
+transition:0.5s;
+box-shadow:0 0 20px rgba(255,0,0,0.1);
+}
+
+.photo:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 0 35px rgba(255,0,0,0.4);
+}
+
+.photo img{
+width:100%;
+height:400px;
+object-fit:cover;
+display:block;
+}
+
+.caption{
+padding:20px;
+font-size:1rem;
+line-height:1.7;
+text-align:center;
+}
+
+/* LETTERS */
+
+.letter{
+background:rgba(20,20,20,0.95);
+padding:35px;
+border-radius:25px;
+margin-bottom:30px;
+font-size:1.15rem;
+line-height:2;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+/* FINAL */
+
+.final{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.final h1{
+font-size:5rem;
+color:#E50914;
+text-shadow:0 0 30px red;
+margin-bottom:30px;
+}
+
+.final p{
+font-size:1.4rem;
+line-height:2;
+max-width:900px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:4rem;
+}
+
+.section-title{
+font-size:2.5rem;
+}
+
+.final h1{
+font-size:3rem;
+}
+
+.photo img{
+height:330px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="bgMusic" loop>
+<source src="https://files.catbox.moe/8xq4k9.mp3" type="audio/mpeg">
+</audio>
+
+<!-- STARS -->
+
+<div class="stars" id="stars"></div>
+
+<!-- HEARTS -->
+
+<div class="hearts" id="hearts"></div>
+
+<!-- NETFLIX INTRO -->
+
+<div id="intro">
+
+<div class="netflix-bg"></div>
+
+<div class="netflix-logo">N</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="main">
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>KAVYAA ❤️</h1>
+
+<p>You are my favorite story.</p>
+
+<div class="buttons">
+
+<button class="btn" onclick="showSection('memories')">
+Our Memories
+</button>
+
+<button class="btn" onclick="showSection('letters')">
+Love Letters
+</button>
+
+<button class="btn" onclick="showSection('birthday')">
+Birthday
+</button>
+
+</div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="section" id="memories">
+
+<h1 class="section-title">Our Memories</h1>
+
+<div class="gallery">
+
+<!-- REPLACE ONLY THE ENTIRE <div class="gallery"> ... </div> SECTION WITH THIS -->
+
+<div class="gallery">
+
+<div class="photo">
+<img src="https://i.ibb.co/b55ddLHJ/ED4070-E5-C39-A-4097-8-BFF-53-BEABEE36-B8.jpg">
+<div class="caption">You turned ordinary moments into unforgettable memories ❤️</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/8ncPZJ7j/5-A727-AD4-694-B-4346-93-A2-EB09-BB70-FB81.jpg">
+<div class="caption">Every picture with you feels like a movie scene.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/7dfP99vh/46-A11-A1-D-6-CB8-4053-B78-C-239-F484-B3-E7-B.jpg">
+<div class="caption">My favorite place is wherever you are.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/HDxPj6hm/86611402-A0-B2-4-DD9-9-C32-F3-BAA7-D045-F8.jpg">
+<div class="caption">Every smile of yours fixes my whole day.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/CpfVRQDQ/29-DA2654-701-A-44-AF-B760-7-D07-E967-F5-C2.jpg">
+<div class="caption">Our chaos somehow became beautiful together.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/Fkw81gSZ/D58-F00-E9-0-E4-B-4-B28-B0-EF-648435-E2518-C.jpg">
+<div class="caption">Still my favorite notification ever.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/qL7GLbRt/FE0-F8-B81-3-D4-E-48-CC-A2-D3-B3-B116-DDC22-A.jpg">
+<div class="caption">Every memory with you became timeless.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/hFrbgD5y/0-A8-F1-DD8-6-B32-4-D9-B-A0-E3-CAF942-F43211.jpg">
+<div class="caption">You are literally my comfort person.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/5XwsTVgn/C5-AF4-DF8-184-A-4-D4-C-987-A-59-DAEB55-C15-C.jpg">
+<div class="caption">Every chapter with you is my favorite one.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/WpvMMVjc/BD4-C5-E2-A-3-A43-4327-875-D-68226-B1-AE844.jpg">
+<div class="caption">You made life softer and happier.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/xtpdMyxv/9-BB3-FF65-BCC7-42-B4-B4-D9-4174606-F22-AA.jpg">
+<div class="caption">Even silence feels peaceful with you.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/d4BfF4py/0-BE31-CAD-1694-49-FE-8884-803-A354167-AA.jpg">
+<div class="caption">You are my safe place forever.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/bRFLkmvf/62-EB236-A-1454-4131-A5-C5-511-C4-C90685-C.jpg">
+<div class="caption">Our story deserves infinite seasons.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/Mk4ZkRbq/B9-CDCDC7-9-DD4-4-DAB-AD0-C-43-FFFB12-E04-A.jpg">
+<div class="caption">You are the prettiest part of my life.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/4gVxfb02/49-D702-AF-7-A44-4-F74-84-FF-8-F41-AACF8-AF4.jpg">
+<div class="caption">I would choose you in every lifetime.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/Ld9YvrTN/F950932-C-B685-4535-955-C-9-DECE7-EFFF23.jpg">
+<div class="caption">Every laugh with you feels magical.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/sdXk5Wvk/BB7-A6-C01-60-E0-4046-A6-F6-35-F8-E6-CDA49-F.jpg">
+<div class="caption">You are my favorite coincidence.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/WNm5HfmK/IMG-6553.jpg">
+<div class="caption">Every heartbeat whispers your name.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/Qvkk6hNp/IMG-6552.jpg">
+<div class="caption">You and me — always a perfect vibe.</div>
+</div>
+
+<div class="photo">
+<img src="https://i.ibb.co/4nZbQ2v5/Full-Size-Render.jpg">
+<div class="caption">Forever grateful for us ❤️</div>
+</div>
+
+</div>
+
+<br><br>
+
+<center>
+<button class="btn" onclick="goHome()">Back Home</button>
+</center>
+
+</section>
+
+<!-- LETTERS -->
+
+<section class="section" id="letters">
+
+<h1 class="section-title">Love Letters</h1>
+
+<div class="letter">
+Every moment with you feels cinematic.
+Like the kind of love people wait years to experience.
+</div>
+
+<div class="letter">
+You became my peace, my happiness and my favorite human.
+</div>
+
+<div class="letter">
+No matter how many seasons life creates,
+I only want you beside me in every episode.
+</div>
+
+<div class="letter">
+Happy Birthday Kavyaa ❤️
+Thank you for existing in my universe.
+</div>
+
+<center>
+<button class="btn" onclick="goHome()">Back Home</button>
+</center>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="section final" id="birthday">
+
+<h1>Happy Birthday Kavyaa ❤️</h1>
+
+<p>
+Thank you for being the most beautiful part of my life.
+No matter where life takes us,
+you will always remain my favorite person.
+</p>
+
+<br><br>
+
+<button class="btn" onclick="goHome()">
+Replay Story
+</button>
+
+</section>
+
+</div>
+
+<script>
+
+/* INTRO */
+
+const intro=document.getElementById("intro");
+const main=document.getElementById("main");
+
+window.onload=()=>{
+
+setTimeout(()=>{
+
+intro.style.display="none";
+main.style.display="block";
+
+},3500);
+
+}
+
+/* MUSIC */
+
+const music=document.getElementById("bgMusic");
+
+document.body.addEventListener('click',()=>{
+
+music.play();
+
+},{once:true});
+
+/* STARS */
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<250;i++){
+
+let s=document.createElement("div");
+
+s.classList.add("star");
+
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDuration=
+(Math.random()*5+2)+"s";
+
+stars.appendChild(s);
+
+}
+
+/* HEARTS */
+
+const hearts=document.getElementById("hearts");
+
+for(let i=0;i<60;i++){
+
+let h=document.createElement("div");
+
+h.classList.add("heart");
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"%";
+
+h.style.animationDuration=
+(Math.random()*10+8)+"s";
+
+h.style.fontSize=
+(Math.random()*20+10)+"px";
+
+hearts.appendChild(h);
+
+}
+
+/* SHOW SECTION */
+
+function showSection(id){
+
+document.querySelectorAll(".section")
+.forEach(sec=>{
+sec.style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+
+window.scrollTo({
+top:document.getElementById(id).offsetTop,
+behavior:'smooth'
+});
+
+}
+
+/* HOME */
+
+function goHome(){
+
+document.querySelectorAll(".section")
+.forEach(sec=>{
+sec.style.display="none";
+});
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+</script>
+
+</body>
+</html>
